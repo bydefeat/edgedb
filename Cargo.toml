@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+# Not published: crates.io names under edgedb-* belong to the Gel ecosystem.
+publish = false
+
+[workspace.dependencies]
+edgedb-common = { path = "crates/common" }
+edgeql = { path = "crates/edgeql" }
+edgedb-compiler = { path = "crates/compiler" }
+edgedb-engine = { path = "crates/engine" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
